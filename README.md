@@ -14,19 +14,19 @@ A server-rendered employee management application built with **Spring Boot**, **
 
 ### Employee list
 
-![Employee directory list](docs/images/employee-list.png)
+<img width="1667" height="508" alt="Employee directory list" src="https://github.com/user-attachments/assets/9dbb384e-94f0-4d65-867d-22a16a3d730e" />
 
 ### Add an employee
 
-![Add employee form](docs/images/add-employee.png)
+<img width="674" height="522" alt="Add employee form" src="https://github.com/user-attachments/assets/93c60a3e-39d8-4378-b6de-9cda1b7f3020" />
 
 ### Update an employee
 
-![Update employee form](docs/images/update-employee.png)
+<img width="733" height="546" alt="Update employee form" src="https://github.com/user-attachments/assets/8e849909-30e2-408f-85f3-0284689f431c" />
 
 ### Delete confirmation
 
-![Delete confirmation prompt](docs/images/delete-confirmation.png)
+<img width="1731" height="496" alt="Delete confirmation prompt" src="https://github.com/user-attachments/assets/f5cf7ad9-5783-4a03-b120-7c1752b25edb" />
 
 ## Technology stack
 
@@ -102,11 +102,51 @@ Open [http://localhost:8080](http://localhost:8080) in your browser. The employe
 ## Project structure
 
 ```text
-src/main/java/                    Application, MVC controller, service, repository, and entity
-src/main/resources/templates/     Thymeleaf employee list and form pages
-src/main/resources/application.properties
-sql-scripts/employee-directory.sql
+spring-boot-mvc-crud-demo-employees/
+├── .mvn/wrapper/                                  Maven Wrapper configuration
+├── sql-scripts/
+│   └── employee-directory.sql                     Creates the database/table and inserts sample employees
+├── src/
+│   ├── main/
+│   │   ├── java/com/luv2code/springboot/thymeleafdemo/
+│   │   │   ├── ThymeleafdemoApplication.java      Spring Boot application entry point
+│   │   │   ├── aspect/
+│   │   │   │   └── DemoLoggingAspect.java         Aspect for logging application method calls
+│   │   │   ├── controller/
+│   │   │   │   ├── DemoController.java            Demo route used by the hello-world page
+│   │   │   │   └── EmployeeController.java        Handles employee list, add, update, save, and delete requests
+│   │   │   ├── dao/
+│   │   │   │   └── EmployeeRepository.java        Spring Data JPA repository for employee database operations
+│   │   │   ├── entity/
+│   │   │   │   └── Employee.java                  Employee entity mapped to the employee table
+│   │   │   └── service/
+│   │   │       ├── EmployeeService.java           Employee service operations contract
+│   │   │       └── EmployeeServiceImpl.java       Implements employee operations using the repository
+│   │   └── resources/
+│   │       ├── application.properties             MySQL connection and Spring application settings
+│   │       ├── static/
+│   │       │   └── index.html                     Static welcome page served from the root URL
+│   │       └── templates/
+│   │           ├── employees/
+│   │           │   ├── employee-form.html         Thymeleaf form for adding and editing employees
+│   │           │   └── list-employees.html        Thymeleaf employee table and action buttons
+│   │           └── helloworld.html                Demo page rendered by DemoController
+│   └── test/java/com/luv2code/springboot/thymeleafdemo/
+│       └── ThymeleafdemoApplicationTests.java     Spring application context test
+├── .gitignore                                     Files excluded from Git, such as Maven build output
+├── HELP.md                                        Spring Initializr help/reference file
+├── mvnw                                           Maven Wrapper script for macOS/Linux
+├── mvnw.cmd                                       Maven Wrapper script for Windows
+└── pom.xml                                        Maven project metadata, dependencies, and build plugins
 ```
+
+### How an employee request is handled
+
+1. `EmployeeController` receives the browser request and selects a Thymeleaf page or redirects after saving/deleting.
+2. `EmployeeService` defines the operations and `EmployeeServiceImpl` applies them for the controller.
+3. `EmployeeRepository` reads or writes employee records through Spring Data JPA.
+4. `Employee` maps the Java fields to columns in the MySQL `employee` table.
+5. The templates in `resources/templates/employees/` render the employee list and add/update form.
 
 ## License
 
